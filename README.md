@@ -2,6 +2,9 @@
 
 Given a list of IPs, this script looks up the hostname for each one using reverse DNS and saves the results as `IP,hostname` pairs. It's handy for matching hostnames to IPs when writing pentest reports.
 
+## Alternative one-liner: 
+```while read ip; do host "$ip" | awk -v ip="$ip" '/domain name pointer/ {print ip "," $5} !/domain name pointer/ {print ip ",Unresolved"}'; done < ip-file.txt > all-ips-hostnames.csv```
+
 ## Requirements
 
 - Bash
